@@ -48,6 +48,23 @@
 └── 01.png ~ 08.png  최종 이미지 (1080×1080)
 ```
 
+완성된 카드 8장입니다. 표지, 문제 제기, 본론 4장, 정리, 출처 순서입니다.
+
+<table>
+  <tr>
+    <td><img src="docs/example/01.png" alt="1장 표지: 비밀번호 대신 패스키를 쓰는 이유" width="200"></td>
+    <td><img src="docs/example/02.png" alt="2장 문제 제기" width="200"></td>
+    <td><img src="docs/example/03.png" alt="3장 본론 01" width="200"></td>
+    <td><img src="docs/example/04.png" alt="4장 본론 02: 피싱이 통하지 않습니다" width="200"></td>
+  </tr>
+  <tr>
+    <td><img src="docs/example/05.png" alt="5장 본론 03" width="200"></td>
+    <td><img src="docs/example/06.png" alt="6장 본론 04" width="200"></td>
+    <td><img src="docs/example/07.png" alt="7장 정리" width="200"></td>
+    <td><img src="docs/example/08.png" alt="8장 출처" width="200"></td>
+  </tr>
+</table>
+
 같은 이름의 폴더가 이미 있으면 끝에 `-2`, `-3`이 붙고, 이전 결과는 덮어쓰지 않습니다.
 
 ### 만든 뒤 고치기
