@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>주식시장</title>
+<!--
+  카드뉴스 디자인 틀. scripts/render.mjs가 제목, 테마, 그리고 body 안의 카드 자리를 채운다.
+  카드 한 장은 1080×1080px이다. 디자인을 바꾸려면 이 파일의 CSS만 고치면 된다.
+-->
+<style>
+  :root {
+    --bg: #F6F4EE;
+    --ink: #16181D;
+    --body: #3A3E46;
+    --muted: #6B7078;
+    --line: #DDD9CF;
+    --accent: #3B4BDB;
+    --accent-soft: #E6E8FB;
+    --on-accent: #FFFFFF;
+    --pop: #FFE27A;
+  }
+  body[data-theme="emerald"] { --accent: #0E8F6A; --accent-soft: #DDF2EA; }
+  body[data-theme="coral"]   { --accent: #DC4B33; --accent-soft: #FBE5E0; }
+  body[data-theme="slate"]   { --accent: #1F2937; --accent-soft: #E4E7EC; }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #8A8D93;
+    display: flex; flex-wrap: wrap; gap: 40px; padding: 40px;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans CJK KR", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    color: var(--ink);
+    word-break: keep-all; overflow-wrap: break-word;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .card {
+    width: 1080px; height: 1080px; flex: none;
+    background: var(--bg);
+    padding: 72px 80px 64px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* 위: 주제 꼬리표와 쪽수 */
+  .top { display: flex; justify-content: space-between; align-items: center;
+         font-size: 28px; font-weight: 600; color: var(--muted); flex: none; }
+  .top .label { display: flex; align-items: center; gap: 14px; }
+  .top .label::before { content: ""; width: 14px; height: 14px; background: var(--accent); border-radius: 3px; }
+  .top .page { font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+
+  /* 가운데: 본문 */
+  .content { flex: 1; min-height: 0; display: flex; flex-direction: column;
+             justify-content: safe center; padding: 40px 0; overflow: hidden; }
+
+  /* 아래: 브랜드와 진행 표시 */
+  .bottom { display: flex; justify-content: space-between; align-items: center;
+            font-size: 26px; font-weight: 600; color: var(--muted); flex: none; min-height: 32px; }
+  .dots { display: flex; gap: 8px; }
+  .dots i { width: 36px; height: 6px; border-radius: 3px; background: var(--line); }
+  .dots i.on { background: var(--accent); }
+
+  em { font-style: normal; }
+  h1, h2 { font-weight: 800; letter-spacing: -0.03em; text-wrap: balance; }
+
+  /* 표지 */
+  .card--cover { background: var(--accent); color: var(--on-accent); }
+  .card--cover .top, .card--cover .bottom { color: rgba(255,255,255,0.78); }
+  .card--cover .top .label::before { background: var(--pop); }
+  .card--cover .dots i { background: rgba(255,255,255,0.28); }
+  .card--cover .dots i.on { background: var(--on-accent); }
+  .card--cover .kicker { align-self: flex-start; font-size: 30px; font-weight: 700;
+                         border: 2px solid rgba(255,255,255,0.6); border-radius: 999px;
+                         padding: 10px 26px; margin-bottom: 44px; }
+  .card--cover h1 { font-size: 104px; line-height: 1.18; }
+  .card--cover h1 em { color: var(--pop); }
+  .card--cover .subtitle { font-size: 42px; line-height: 1.45; font-weight: 500;
+                           margin-top: 40px; opacity: 0.88; }
+
+  /* 본론 */
+  .card--point .num { font-size: 44px; font-weight: 800; color: var(--accent);
+                      font-variant-numeric: tabular-nums; margin-bottom: 28px;
+                      display: flex; align-items: center; gap: 20px; }
+  .card--point .num::after { content: ""; width: 72px; height: 4px; background: var(--accent); border-radius: 2px; }
+  .card--point h2 { font-size: 76px; line-height: 1.22; }
+  .card--point h2 em { color: var(--accent); }
+  .card--point .body { font-size: 42px; line-height: 1.55; color: var(--body); margin-top: 40px; }
+  .card--point .body em { font-weight: 700; color: var(--ink);
+                          background: linear-gradient(transparent 58%, var(--accent-soft) 58%); }
+  .card--point .stat { margin-top: 44px; }
+  .card--point .stat .value { font-size: 168px; font-weight: 800; line-height: 1;
+                              letter-spacing: -0.04em; color: var(--accent); }
+  .card--point .stat .caption { font-size: 34px; font-weight: 600; color: var(--muted); margin-top: 16px; }
+  .card--point.has-stat h2 { font-size: 60px; }
+  .card--point.has-stat .body { font-size: 38px; margin-top: 36px; }
+
+  /* 정리 */
+  .card--list { background: var(--accent-soft); }
+  .card--list .dots i { background: rgba(0,0,0,0.12); }
+  .card--list .dots i.on { background: var(--accent); }
+  .card--list h2 { font-size: 68px; line-height: 1.22; margin-bottom: 44px; }
+  .card--list h2 em { color: var(--accent); }
+  .card--list ol { list-style: none; }
+  .card--list li { display: flex; gap: 28px; align-items: flex-start;
+                   font-size: 42px; line-height: 1.4; font-weight: 600;
+                   padding: 28px 0; border-top: 2px solid rgba(0,0,0,0.1); }
+  .card--list li:last-child { border-bottom: 2px solid rgba(0,0,0,0.1); }
+  .card--list li .idx { flex: none; width: 58px; height: 58px; border-radius: 50%;
+                        background: var(--accent); color: var(--on-accent);
+                        font-size: 30px; font-weight: 800;
+                        display: flex; align-items: center; justify-content: center; }
+  .card--list li em { color: var(--accent); }
+
+  /* 출처 */
+  .card--sources h2 { font-size: 56px; margin-bottom: 36px; }
+  .card--sources ul { list-style: none; }
+  .card--sources li { font-size: 30px; line-height: 1.45; padding: 18px 0; border-top: 2px solid var(--line); }
+  .card--sources li:last-child { border-bottom: 2px solid var(--line); }
+  .card--sources li b { font-weight: 700; margin-right: 12px; }
+  .card--sources li span { color: var(--muted); }
+  .card--sources .note { font-size: 28px; line-height: 1.5; color: var(--muted); margin-top: 32px; }
+</style>
+</head>
+<body data-theme="slate">
+<section class="card card--cover" data-n="1">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">1 / 8</span></header>
+  <div class="content"><div class="kicker">12월 21일 기준</div><h1>9000 넘었던<br>코스피,<br><em>지금</em>은?</h1><p class="subtitle">고점보다 낮고, 지난해 말보다는 높습니다</p></div>
+  <footer class="bottom"><span class="brand">넘겨서 보기 →</span><span class="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></footer>
+</section>
+<section class="card card--point" data-n="2">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">2 / 8</span></header>
+  <div class="content"><h2>반년 사이<br><em>크게 내렸다</em></h2><p class="body">6월 22일 9,114.55로 마감했던 코스피, 12월 21일 종가는 5,290.34입니다.</p></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span></footer>
+</section>
+<section class="card card--point has-stat" data-n="3">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">3 / 8</span></header>
+  <div class="content"><div class="num">01</div><h2>최고 종가보다<br><em>한참 아래</em></h2><div class="stat"><div class="value">-42%</div><div class="caption">6월 22일 최고 종가 대비</div></div><p class="body">12월 21일 종가를 비교한 약 수치입니다.</p></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i></span></footer>
+</section>
+<section class="card card--point has-stat" data-n="4">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">4 / 8</span></header>
+  <div class="content"><div class="num">02</div><h2>지난해 말보다는<br><em>높다</em></h2><div class="stat"><div class="value">+26%</div><div class="caption">2025년 말 4,214.17 대비</div></div><p class="body">비교 시점에 따라 그림이 달라집니다.</p></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i><i></i></span></footer>
+</section>
+<section class="card card--point" data-n="5">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">5 / 8</span></header>
+  <div class="content"><div class="num">03</div><h2>12월 21일<br><em>누가 샀나</em></h2><p class="body">유가증권시장에서 기관은 순매수, 개인·외국인은 순매도. 외국인은 12거래일 연속 순매도입니다.</p></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i><i></i></span></footer>
+</section>
+<section class="card card--point" data-n="6">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">6 / 8</span></header>
+  <div class="content"><div class="num">04</div><h2>다시 늘어난<br><em>신용융자</em></h2><p class="body">12월 17일 잔고 25조7,255억원, 11거래일 연속 증가했습니다.</p></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span></footer>
+</section>
+<section class="card card--list" data-n="7">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">7 / 8</span></header>
+  <div class="content"><h2><em>세 가지</em>만 기억하세요</h2><ol><li><span class="idx">1</span><span>최고 종가보다 <em>약 42%</em> 아래</span></li><li><span class="idx">2</span><span>지난해 말보다 약 26% 위</span></li><li><span class="idx">3</span><span>비교할 땐 기준일 확인</span></li></ol></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i></i></span></footer>
+</section>
+<section class="card card--sources" data-n="8">
+  <header class="top"><span class="label">2026 증시 점검</span><span class="page">8 / 8</span></header>
+  <div class="content"><h2>출처</h2><ul><li><b>서울신문</b><span>「코스피 5290.34 마감」, 2026-12-21</span></li><li><b>서울신문</b><span>「코스피, 사상 첫 9063.84 마감」, 2026-06-18</span></li><li><b>트윅</b><span>「코스피 9114.55 마감」, 2026-06-22</span></li><li><b>머니투데이</b><span>「2025년 증시 폐장」, 2025-12-30</span></li><li><b>아시아경제</b><span>「외국인은 12일째 '팔자'」, 2026-12-21</span></li><li><b>블로터</b><span>「다시 고개 든 '빚투'」, 2026-12-20</span></li></ul><p class="note">2026-12-22 기준으로 확인한 자료입니다.</p></div>
+  <footer class="bottom"><span class="brand"></span><span class="dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></span></footer>
+</section>
+</body>
+</html>
