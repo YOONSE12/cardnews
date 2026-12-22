@@ -1,0 +1,74 @@
+{
+  "topic": "커피는 하루 몇 잔까지 괜찮을까",
+  "label": "커피와 카페인",
+  "date": "2026-12-22",
+  "message": "건강한 성인의 하루 기준은 카페인 400mg이며, 150mg짜리 아메리카노라면 두 잔까지다.",
+  "theme": "emerald",
+  "brand": "",
+  "cards": [
+    {
+      "type": "cover",
+      "kicker": "카페인 기준",
+      "title": "커피,\n하루 몇 잔까지\n**괜찮을까?**",
+      "subtitle": "잔 수보다 먼저 볼 숫자가 있습니다"
+    },
+    {
+      "type": "point",
+      "title": "한 잔이라고\n**다 같을까요?**",
+      "body": "미국 FDA에 따르면 브루드 커피 약 355ml의 카페인은 113~247mg으로 차이가 큽니다.",
+      "facts": ["F6"]
+    },
+    {
+      "type": "point",
+      "number": "01",
+      "title": "성인 기준은\n하루 **400mg**",
+      "stat": { "value": "400mg", "label": "식약처 성인 하루 최대 권고량" },
+      "body": "유럽식품안전청도 임산부를 뺀 건강한 성인에게 같은 값을 제시합니다.",
+      "facts": ["F1", "F7"]
+    },
+    {
+      "type": "point",
+      "number": "02",
+      "title": "150mg 커피라면\n**두 잔까지**",
+      "stat": { "value": "150mg", "label": "전문점 아메리카노 355ml 1잔" },
+      "body": "식약처 자료 기준입니다. 세 잔이면 450mg으로 400mg을 넘습니다.",
+      "facts": ["F1", "F3"]
+    },
+    {
+      "type": "point",
+      "number": "03",
+      "title": "임산부·청소년은\n**더 낮습니다**",
+      "body": "식약처 기준 임산부는 하루 300mg 이하(유럽은 200mg), 어린이·청소년은 체중 1kg당 2.5mg 이하입니다.",
+      "facts": ["F1", "F7"]
+    },
+    {
+      "type": "point",
+      "number": "04",
+      "title": "잠을 위해서는\n**시간**도 중요",
+      "stat": { "value": "8.8시간", "label": "취침 전 최소 간격(추정)" },
+      "body": "107mg 커피(250ml) 기준, 총수면시간 감소를 피하기 위한 메타분석 추정치",
+      "facts": ["F13"]
+    },
+    {
+      "type": "list",
+      "title": "**세 가지**만 기억하세요",
+      "items": [
+        "건강한 성인은 하루 400mg 이하",
+        "150mg 아메리카노는 두 잔까지",
+        "임산부·청소년은 더 적게"
+      ],
+      "facts": ["F1", "F3", "F7"]
+    },
+    {
+      "type": "sources",
+      "title": "출처",
+      "items": [
+        { "name": "식품의약품안전처", "detail": "「우리나라 카페인 섭취 안전한 수준」, 2015-06-30" },
+        { "name": "이투데이(식약처 자료 인용)", "detail": "「수험생 아메리카노 한 잔이면 하루 권고량…식약처 \"카페인 주의\"」, 2026-10-20" },
+        { "name": "미국 FDA", "detail": "「Spilling the Beans」, 2024-08-28" },
+        { "name": "유럽식품안전청(EFSA)", "detail": "「Caffeine」, 발행일 미상" },
+        { "name": "Sleep Medicine Reviews", "detail": "「The effect of caffeine on subsequent sleep」, 2023" }
+      ]
+    }
+  ]
+}
