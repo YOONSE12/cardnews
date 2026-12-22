@@ -1,0 +1,10 @@
+# 비밀값
+.env
+.env.*
+
+# cardnew 스킬의 산출물. 이슈 주문 결과는 cardnews-output 브랜치에 따로 올라간다.
+카드뉴스/
+
+# 로컬 설정과 부산물
+.claude/settings.local.json
+.DS_Store
